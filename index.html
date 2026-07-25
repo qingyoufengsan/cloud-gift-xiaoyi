@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Gift for XiaoYi</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        body {
+            background: #0c1420;
+            color: #eeeeee;
+            min-height: 100vh;
+            padding: 40px 20px;
+            text-align: center;
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        h1 {
+            font-weight: 300;
+            font-size: 26px;
+            letter-spacing: 3px;
+            margin-bottom: 12px;
+        }
+        .sub-title {
+            font-size: 16px;
+            opacity: 0.75;
+            margin-bottom: 36px;
+        }
+        video {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 10px 35px rgba(0,0,0,0.45);
+        }
+        .desc {
+            margin: 30px 0;
+            line-height: 1.7;
+            opacity: 0.85;
+        }
+        .download-btn {
+            display: inline-block;
+            padding: 14px 32px;
+            border: 1px solid rgba(255,255,255,0.35);
+            border-radius: 999px;
+            color: #fff;
+            background: transparent;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+        .download-btn:hover {
+            background: rgba(255,255,255,0.12);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Clouds, A Gift for XiaoYi</h1>
+        <div class="sub-title">云，是天空赠予你的礼物</div>
+
+        <video controls preload="metadata">
+            <source src="gift.mp4" type="video/mp4">
+            你的浏览器不支持播放视频
+        </video>
+
+        <p class="desc">
+            慢慢舒展生长的流云，是我准备好的礼物。<br>
+            你可以点击下方按钮保存完整原片。
+        </p>
+
+        <button class="download-btn" onclick="forceDownload()">
+            📥 下载完整视频
+        </button>
+    </div>
+
+<script>
+async function forceDownload() {
+    // 1. 读取本地视频二进制文件
+    const res = await fetch('gift.mp4');
+    const blob = await res.blob();
+    // 2. 生成虚拟下载链接
+    const tempLink = document.createElement('a');
+    tempLink.href = URL.createObjectURL(blob);
+    tempLink.download = 'Cloud_Gift.mp4';
+    // 3. 模拟点击下载，不跳转页面
+    document.body.appendChild(tempLink);
+    tempLink.click();
+    // 4. 释放内存、清理临时元素
+    document.body.removeChild(tempLink);
+    URL.revokeObjectURL(tempLink.href);
+}
+</script>
+</body>
+</html>
